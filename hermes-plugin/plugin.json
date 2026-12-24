@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pinnwire-pinnacle-odds",
   "version": "1.0.0",
-  "description": "Pinnacle odds API for Hermes Agent: live and prematch odds, dropping odds and no-vig fair prices through PinnWire's hosted MCP server. Read-only. Works without a key.",
+  "description": "Pinnacle odds API for Hermes Agent: live and prematch odds, dropping odds and no-vig fair prices through PinnWire's hosted MCP server. Read-only odds tools. Works without a key.",
   "author": {
     "name": "PinnWire",
     "email": "support@pinnwire.com",

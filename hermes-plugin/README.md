@@ -29,7 +29,7 @@ If the shared allowance is used up, Hermes tells you when it resets. Hourly limi
 
 ## Use your own key
 
-1. Enter your email at [pinnwire.com](https://pinnwire.com/#trial). The key arrives by email.
+1. Ask Hermes: "Get me a free PinnWire key." It asks which email to use and submits it once you agree. Or enter your email yourself at [pinnwire.com](https://pinnwire.com/#trial). Either way, the key arrives by email.
 2. Run this in a terminal. Answer `Y` to the authentication question, paste the key, then `Y` to enable the tools:
 
    ```bash
@@ -51,13 +51,15 @@ Paid plans use the same steps. To go back to the shared allowance, run `hermes m
 | `mcp__pinnwire__get_prematch_lines` | Compact full-game lines for one upcoming event. |
 | `mcp__pinnwire__get_drops` | Price drops from about the last 3 hours, with the no-vig fair price. |
 | `mcp__pinnwire__get_health` | Whether the feed is up and how fresh it is. |
+| `mcp__pinnwire__request_free_key` | Emails you a free key, only after you agree. Shown until you add your own key. |
 
-All tools are read-only. Prices are decimal odds. There is no odds history and no way to place a bet.
+The odds tools are read-only. Prices are decimal odds. There is no odds history and no way to place a bet.
 
 ## What a user should know
 
 - Requests go to `https://pinnwire.com/mcp` with the tool name and arguments the agent picks (sport, event id, market, limits).
 - `demo-hermes` in `mcp.json` is a public, rate-limited key shared by everyone. It is not a secret.
+- Your email is sent to PinnWire only if you agree to a free key. It is stored with your key, and used to send it and for messages about your PinnWire account.
 - PinnWire's server sees your IP address, like any website, and counts requests per key.
 - The package is one connection and one skill. It has no code, shell commands, local files, background processes, telemetry or self-updater.
 
