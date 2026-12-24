@@ -1,13 +1,15 @@
-# PinnWire for Hermes Agent
+# Pinnacle Odds API for Hermes Agent, by PinnWire
 
-Ask Hermes for current Pinnacle odds. Works right after you enable it: no account, no key.
+Get live and prematch Pinnacle odds in Hermes: moneylines, spreads, totals, player props, dropping odds and no-vig fair prices across 13 sports, including soccer, basketball, tennis, football, baseball, hockey and esports. It works as soon as you enable it, with no account and no key.
 
-PinnWire is an independent service, not affiliated with Pinnacle. Odds are information for adults (18+), not betting advice.
+**Fast:** PinnWire's API measured [1–19 ms latency](https://pinnwire.com/latency.html) in our September 2026 path test, taken near our Amsterdam server. Your distance from it and the AI's own thinking time add to that.
+
+The data comes from [PinnWire's Pinnacle odds API](https://pinnwire.com) through its hosted MCP server. PinnWire is an independent service, not affiliated with Pinnacle. Odds are information for adults (18+), not betting advice.
 
 ## Install
 
 ```bash
-hermes plugins install pinnwire --enable
+hermes plugins install pinnwire-pinnacle-odds --enable
 ```
 
 Start a new session, then try:
@@ -61,7 +63,9 @@ All tools are read-only. Prices are decimal odds. There is no odds history and n
 
 ## Links
 
-- [MCP guide](https://pinnwire.com/sports-odds-mcp-server.html)
+- [Sports odds MCP server guide](https://pinnwire.com/sports-odds-mcp-server.html)
+- [Dropping odds API](https://pinnwire.com/dropping-odds-api.html)
+- [No-vig fair odds API](https://pinnwire.com/no-vig-fair-odds-api.html)
 - [API reference](https://pinnwire.com/llms-full.txt)
 - Support: support@pinnwire.com
 
