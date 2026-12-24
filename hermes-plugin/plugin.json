@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pinnwire",
+  "version": "1.0.0",
+  "description": "Live and prematch Pinnacle odds, recent price drops and no-vig fair prices through PinnWire's hosted MCP server. Read-only. Works without a key.",
+  "author": {
+    "name": "PinnWire",
+    "email": "support@pinnwire.com",
+    "url": "https://pinnwire.com"
+  },
+  "homepage": "https://pinnwire.com/sports-odds-mcp-server.html",
+  "repository": "https://github.com/Pinnwire-Pinnacle-Odds-API/pinnwire-mcp",
+  "license": "MIT",
+  "keywords": [
+    "pinnwire",
+    "pinnacle",
+    "odds",
+    "sports-data",
+    "dropping-odds",
+    "no-vig",
+    "mcp"
+  ]
+}
