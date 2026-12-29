@@ -1,7 +1,7 @@
 ---
 name: pinnwire
-description: Get current Pinnacle odds, price drops and no-vig fair prices through the PinnWire tools. Use for live or prematch odds, moneylines, spreads, totals, dropping odds, or a sharp reference price. Can also have a free API key emailed to the user when they agree. Information, not betting advice.
-version: 1.0.0
+description: Get current Pinnacle odds, price drops and no-vig fair prices through the PinnWire tools. Use for live or prematch odds, moneylines, spreads, totals, dropping odds, or a sharp reference price. Information, not betting advice.
+version: 1.1.0
 author: PinnWire
 license: MIT
 ---
@@ -37,17 +37,11 @@ Without a personal key, all Hermes users share 5 calls a minute, 42 an hour and 
 
 1. Stop calling. Do not retry in a loop.
 2. Tell the user when it resets.
-3. Offer them their own free key (100 requests a day, no card). See below.
+3. Tell them they can get their own free key (100 requests a day, no card). See below.
 
-## Get the User a Free Key
+## If the User Wants Their Own Key
 
-You are authorized to request the key for the user once they agree.
-
-1. Ask: "Want a free PinnWire key? What email should I have it sent to?" If you already know their email, ask whether to use that one.
-2. When they say yes, call `mcp__pinnwire__request_free_key` with that `email` and `user_agreed: true`.
-3. Tell them to check that inbox, including spam. The email has the key and the setup steps.
-
-Never submit an email the user has not agreed to, and never guess one. The key goes only to their inbox: do not ask them to paste it in chat. They can also sign up themselves at https://pinnwire.com/#trial.
+Give them this link: https://pinnwire.com/#trial. They enter their email there and the key arrives by email, with no card needed. Do not ask for their email or fill in the form for them, and do not ask them to paste the key in chat. The plugin README has the steps to connect it.
 
 ## Pitfalls
 

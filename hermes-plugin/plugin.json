@@ -1,25 +1,26 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "pinnwire-pinnacle-odds",
-  "version": "1.0.0",
-  "description": "Pinnacle odds API for Hermes Agent: live and prematch odds, dropping odds and no-vig fair prices through PinnWire's hosted MCP server. Read-only odds tools. Works without a key.",
+  "name": "pinnacle-fanduel-esports-odds",
+  "version": "1.1.0",
+  "description": "Sports odds API for Hermes Agent: Pinnacle odds with 1–19 ms measured API latency near our server (PinnWire), FanDuel odds (FanLine Wire) and esports odds (OddiseusWire). Odds data only: not a bookmaker, and not affiliated with Pinnacle or FanDuel. Read-only. Works without a key.",
   "author": {
     "name": "PinnWire",
     "email": "support@pinnwire.com",
     "url": "https://pinnwire.com"
   },
-  "homepage": "https://pinnwire.com/sports-odds-mcp-server.html",
+  "homepage": "https://github.com/Pinnwire-Pinnacle-Odds-API/pinnwire-mcp/tree/main/hermes-plugin",
   "repository": "https://github.com/Pinnwire-Pinnacle-Odds-API/pinnwire-mcp",
   "license": "MIT",
   "keywords": [
+    "sports-odds-api",
     "pinnacle-odds",
-    "pinnacle-odds-api",
-    "sports-betting-odds",
+    "fanduel-odds",
+    "esports-odds",
     "live-odds",
     "dropping-odds",
+    "player-props",
     "no-vig",
     "sports-data",
-    "mcp",
-    "pinnwire"
+    "mcp"
   ]
 }

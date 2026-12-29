@@ -1,0 +1,62 @@
+---
+name: fanlinewire
+description: Get current FanDuel odds through the FanLine Wire tools. Use for live or pre-match FanDuel prices, moneylines, spreads, totals, player props, price drops, or which FanDuel markets are open. Information, not betting advice.
+version: 1.1.0
+author: FanLine Wire
+license: MIT
+---
+
+# FanLine Wire
+
+FanLine Wire serves current FanDuel prices. It is independent, not affiliated with FanDuel, and places no bets.
+
+## When to Use
+
+- The user wants FanDuel's current price for a game, player, league or sport.
+- The user wants recent FanDuel price drops, or to know what is open or live.
+- The user is evaluating a FanDuel odds API and wants to see real data.
+- Not for other sportsbooks, historical odds or placing bets.
+
+## Which Connection You Have
+
+If you have `mcp__fanlinewire__list_games`, the user's own key is connected: use "Full Board". If you do not, use "Without a Key".
+
+## Without a Key
+
+The allowance is small and shared, so use as few calls as possible.
+
+- Price drops: `mcp__fanlinewire__get_price_drops`.
+- How much is open, by sport: `mcp__fanlinewire__get_market_summary`.
+- Markets that just changed: `mcp__fanlinewire__get_live_fixtures` or `mcp__fanlinewire__get_prematch_fixtures`.
+
+These read only the 20 or so markets that changed most recently. A game that is missing is not closed; it just has not moved. Do not search again for it: tell the user the full board needs their own free key, and give them the link below.
+
+Each price names its side (`name`) and gives the line (`handicap`, 0 when the market has no line). Price drops name the side (`outcome`) but not the line. If a name is null, say the side is not given. Never guess it.
+
+## Full Board
+
+1. NFL, college football, NBA, men's college basketball: `mcp__fanlinewire__list_games` with `league` (and `team` if known) for the `event_id`, then `mcp__fanlinewire__get_game_odds`. To compare every game in a league, skip the first step and pass `league`.
+2. Always narrow `get_game_odds`: `category` (`moneyline`, `spread`, `total`, `player_prop` and others), `period` (`game`, `1h`, `1q` and others), `search` for a player or stat. A player's main line is named like `Jayson Tatum - Points`, so search for that exact form first.
+3. Any other sport: `mcp__fanlinewire__get_full_board` with `sport` or `event`. Each price has the side's `name` and its line in `handicap` (0 when the market has none).
+4. More rows: repeat with `offset` set to `next_offset`. Each page uses one request of the user's plan (100 a day on Free).
+
+`state` is `nj` unless the user is in Kansas (`ks`) or Colorado (`co`).
+
+## When the Allowance Runs Out
+
+The `rate_limited` error says when it resets.
+
+1. Stop calling. Do not retry in a loop.
+2. Tell the user when it resets.
+3. If they are not using their own key, tell them they can get one free (100 requests a day, no card). See below.
+
+## If the User Wants Their Own Key
+
+Give them this link: https://fanlinewire.com/#getkey. They enter their email there and the key arrives by email, with no card needed. Do not ask for their email or fill in the form for them, and do not ask them to paste the key in chat. The plugin README has the steps to connect it.
+
+## Pitfalls
+
+- Give the time with any price (`read_at`, `generated_at` or `updated_at`). Odds change constantly.
+- Only `OPEN` markets have a price that can be bet. `american: null` means no price.
+- `pct` in price drops is a rise in implied probability, not a difference between American prices.
+- Odds are information for adults (18+). Never present a price or a drop as a sure win.
